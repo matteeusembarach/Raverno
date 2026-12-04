@@ -56,7 +56,7 @@ html.js [data-rv=wipe].in{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
 .top.sc{box-shadow:0 10px 30px -22px rgba(22,16,15,.6)}.top.hide{transform:translateY(-100%)}
 .top{will-change:transform}@media(max-width:860px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;margin-right:auto}
 .brand svg{width:46px;height:29px}.brand b{font:800 21px/1 Manrope,sans-serif;letter-spacing:.05em}.brand b i{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--red);margin-left:.1em}
 .nav{display:flex;gap:26px;font-size:15px;font-weight:500}.nav a{text-decoration:none;padding:12px 0}.nav a:hover{color:var(--redtxt)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
@@ -79,6 +79,9 @@ html.js [data-rv=wipe].in{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
 @media(max-width:350px){.hero h1{font-size:35px}}
 .h1w .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .03em .16em;margin:-.12em -.03em -.16em}.h1w .w>span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--d)*.1s)}
 @keyframes up{from{transform:translateY(115%)}}
+/* primeira tela: anima só com CSS, aparece mesmo se o JavaScript demorar */
+.hin{animation:hin .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i,0)*.09s)}
+@keyframes hin{from{opacity:0;transform:translateY(22px)}}
 .hero .lead{margin:24px 0 32px}.acts{display:flex;flex-wrap:wrap;gap:14px}
 .scene{position:relative;aspect-ratio:4/5;max-height:620px;width:100%}
 .slash{position:absolute;inset:-12% 8% -20% 26%;background:var(--red);transform:skewX(var(--ang));animation:in 1s cubic-bezier(.2,.8,.2,1) both}
@@ -109,10 +112,10 @@ html.js [data-rv=wipe].in{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="kick" data-rv style="--i:0">Veroni Digital Studio · Caxias do Sul</p>
+      <p class="kick hin" style="--i:0">Veroni Digital Studio · Caxias do Sul</p>
       <h1 class="h1w"><span class="w"><span style="--d:0">Pra</span></span> <span class="w"><span style="--d:1">fazer</span></span> <span class="w"><span style="--d:2">seu</span></span> <span class="w"><span style="--d:3">negócio</span></span> <span class="w"><span style="--d:4">andar.</span></span></h1>
-      <p class="lead" data-rv style="--i:5">Criamos sites para pequenos e médios negócios de Caxias do Sul serem encontrados, passarem confiança e receberem clientes direto no WhatsApp.</p>
-      <div class="acts" data-rv style="--i:6">
+      <p class="lead hin" style="--i:5">Criamos sites para pequenos e médios negócios de Caxias do Sul serem encontrados, passarem confiança e receberem clientes direto no WhatsApp.</p>
+      <div class="acts hin" style="--i:6">
         <a class="btn btn-red" data-wa href="https://wa.me/5554933809683?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Veroni%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quero um site</a>
         <a class="btn btn-line" href="#como">Ver como funciona</a>
       </div>
@@ -217,7 +220,7 @@ html.js .strip .wd{opacity:.15;transition:opacity .5s ease;transition-delay:calc
 @media(max-width:1100px){.pf .cv{aspect-ratio:5/4}}
 @media(max-width:900px){.pf{grid-template-columns:minmax(0,1fr)}.pf a{flex-direction:row}.pf .cv{flex:0 0 46%;aspect-ratio:auto;min-height:280px;border-bottom:0;border-right:1px solid #3A302D}}
 @media(min-width:601px) and (max-width:900px){.pf .ph{width:min(40%,140px)}}
-@media(max-width:600px){.pf a{flex-direction:column}.pf .cv{flex:none;aspect-ratio:1/1;min-height:0;border-right:0;border-bottom:1px solid #3A302D}}
+@media(max-width:600px){.pf .ph{left:auto;right:10%;width:min(40%,128px);transform:translateY(16%)}.pf a:hover .ph,.pf a:focus-visible .ph{transform:translateY(9%)}.pf a{flex-direction:column}.pf .cv{flex:none;aspect-ratio:4/3;min-height:0;border-right:0;border-bottom:1px solid #3A302D}}
 @media(max-width:420px){.pf .cv{padding:16px}.pf .tx{padding:16px}}
 </style>
 <section class="band port" id="portfolio">
