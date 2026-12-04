@@ -54,6 +54,7 @@ html.js [data-rv=wipe].in{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
 <style>
 .top{position:sticky;top:0;z-index:20;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top.sc{box-shadow:0 10px 30px -22px rgba(22,16,15,.6)}.top.hide{transform:translateY(-100%)}
+.top{will-change:transform}@media(max-width:860px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:26px;height:31px}.brand b{font:800 21px/1 Manrope,sans-serif;letter-spacing:.04em}
@@ -331,11 +332,11 @@ html.js .steps::before{transform:scaleX(0);transform-origin:0 50%;transition:tra
   <div class="wrap faq-g">
     <div><span class="tag">DÚVIDAS</span><h2>Perguntas que todo mundo faz.</h2></div>
     <div class="faq">
-      <details><summary>Quanto custa um site?</summary><p>Depende do tipo de site e da quantidade de páginas. Você explica o que precisa pelo WhatsApp e recebe o orçamento sem compromisso, com tudo o que está incluído escrito.</p></details>
-      <details><summary>Preciso ter logo e fotos prontas?</summary><p>Ajuda, mas não é obrigatório. A gente pode partir do que você já usa no Instagram e orientar o que vale fotografar.</p></details>
-      <details><summary>Quanto tempo leva?</summary><p>Depende do tamanho do site e de quando o material chega. O prazo é combinado antes de começar, junto com o orçamento.</p></details>
-      <details><summary>O site vai ter o nome da minha empresa no endereço?</summary><p>Sim, dá para usar um domínio próprio, como seunegocio.com.br. A gente orienta o registro e faz a configuração.</p></details>
-      <details><summary>E se eu quiser mudar algo depois?</summary><p>Ajustes depois da entrega são combinados no orçamento, para você saber desde o início como vai funcionar.</p></details>
+      <details name="faq"><summary>Quanto custa um site?</summary><p>Depende do tipo de site e da quantidade de páginas. Você explica o que precisa pelo WhatsApp e recebe o orçamento sem compromisso, com tudo o que está incluído escrito.</p></details>
+      <details name="faq"><summary>Preciso ter logo e fotos prontas?</summary><p>Ajuda, mas não é obrigatório. A gente pode partir do que você já usa no Instagram e orientar o que vale fotografar.</p></details>
+      <details name="faq"><summary>Quanto tempo leva?</summary><p>Depende do tamanho do site e de quando o material chega. O prazo é combinado antes de começar, junto com o orçamento.</p></details>
+      <details name="faq"><summary>O site vai ter o nome da minha empresa no endereço?</summary><p>Sim, dá para usar um domínio próprio, como seunegocio.com.br. A gente orienta o registro e faz a configuração.</p></details>
+      <details name="faq"><summary>E se eu quiser mudar algo depois?</summary><p>Ajustes depois da entrega são combinados no orçamento, para você saber desde o início como vai funcionar.</p></details>
     </div>
   </div>
 </section>
@@ -446,15 +447,26 @@ html.js .cta.in .mv::before{animation:trail 1.2s ease-out .35s both}
 
   const bar = document.querySelector(".prog");
   const head = document.querySelector(".top");
-  let last = 0, busy = false;
+  let last = 0, acc = 0, busy = false;
   const frame = () => {
     const sy = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty("--p", max > 0 ? (sy / max).toFixed(4) : 0);
     head.classList.toggle("sc", sy > 10);
-    head.classList.toggle("hide", sy > last && sy > 480 && !head.contains(document.activeElement));
-    last = sy;
+    const y2 = Math.min(Math.max(sy, 0), max);       // ignora o efeito elástico do iPhone/Android
+    const dy = y2 - last;
+    if (dy && Math.sign(dy) !== Math.sign(acc)) acc = 0;  // mudou de direção: recomeça a contar
+    acc += dy;
+    if (y2 < 120 || acc < -28 || head.contains(document.activeElement)) head.classList.remove("hide");
+    else if (acc > 28 && y2 > 480) head.classList.add("hide");
+    last = y2;
     busy = false;
   };
+  // dúvidas: abrir uma fecha as outras na hora
+  const faqs = [...document.querySelectorAll(".faq details")];
+  faqs.forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) faqs.forEach((o) => { if (o !== d && o.open) o.open = false; });
+  }));
+
   addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(frame); } }, { passive: true });
 
   // quanto mais rápido a pessoa rola, mais rápido o "trânsito" da chamada final
