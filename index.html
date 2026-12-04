@@ -65,7 +65,7 @@ html.js [data-rv=wipe].in{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Veroni Digital Studio, início"><svg aria-hidden="true"><use href="#v"/></svg><b>VERONI<i></i></b></a>
-    <nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#para-quem">Para quem</a><a href="#duvidas">Dúvidas</a></nav>
+    <nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#como">Como funciona</a><a href="#para-quem">Para quem</a><a href="#duvidas">Dúvidas</a></nav>
     <a class="btn btn-red" data-wa href="https://wa.me/5554933809683?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Veroni%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Falar no WhatsApp</span></a>
   </div>
 </header>
@@ -180,6 +180,43 @@ html.js .strip .wd{opacity:.15;transition:opacity .5s ease;transition-delay:calc
       <li><h3>Portfólio</h3><p>Seus trabalhos organizados com fotos, para o cliente ver o resultado antes de pedir orçamento.</p><span class="for">Para quem vende pelo resultado</span></li>
     </ul>
     <p class="next">A Veroni começa com sites e vai crescer para automações, integrações e inteligência artificial.</p>
+  </div>
+</section>
+
+<style>
+.port{background:var(--deep);color:#FDF6EC;border-block:1px solid var(--line)}
+.port .tag{color:#FF4D63}.port .lead{color:#CDBFB4}
+.pf{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:100%;border:1px solid #3A302D;border-radius:6px;text-decoration:none;color:#FDF6EC;transition:border-color .3s}
+.pf a:hover,.pf a:focus-visible{border-color:var(--red)}
+.pf .cv{position:relative;overflow:hidden;aspect-ratio:16/10;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:#221A18;border-bottom:1px solid #3A302D}
+.pf .cv::before{content:"";position:absolute;top:-10%;bottom:-10%;right:14%;width:22%;background:var(--red);transform:skewX(var(--ang)) translateX(var(--sx,0));transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pf .cv::after{content:"";position:absolute;top:-10%;bottom:-10%;right:2%;width:7%;background:#FDF6EC;opacity:.85;transform:skewX(var(--ang)) translateX(var(--sx,0));transition:transform .6s cubic-bezier(.7,0,.2,1) .05s}
+.pf a:hover .cv,.pf a:focus-visible .cv{--sx:-18px}
+.pf li:nth-child(2) .cv::before{right:auto;left:46%;width:9%;background:#FDF6EC;opacity:.85}.pf li:nth-child(2) .cv::after{right:6%;width:24%;background:var(--red);opacity:1}
+.pf li:nth-child(3) .cv::before{right:30%;width:6%}.pf li:nth-child(3) .cv::after{right:8%;width:16%;background:var(--red);opacity:.55}
+.pf .chip{position:absolute;top:16px;left:16px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:99px;background:#16100F;border:1px solid #3A302D}
+.pf .cv b{position:relative;z-index:1;font:600 clamp(24px,2.4vw,32px)/1.05 Sora,sans-serif;letter-spacing:-.02em;max-width:9ch}
+.pf .cv small{position:relative;z-index:1;margin-top:8px;font-size:14px;color:#CDBFB4}
+.pf .tx{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px}
+.pf .tx p{font-size:15px;line-height:1.5;color:#CDBFB4}
+.pf .go{margin-top:auto}
+.pf a:hover .go b,.pf a:focus-visible .go b{transform:translate(4px,-4px)}
+@media(max-width:900px){.pf{grid-template-columns:minmax(0,1fr)}.pf a{flex-direction:row}.pf .cv{flex:0 0 46%;aspect-ratio:auto;min-height:210px;border-bottom:0;border-right:1px solid #3A302D}}
+@media(max-width:600px){.pf a{flex-direction:column}.pf .cv{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid #3A302D}}
+@media(max-width:420px){.pf .cv{padding:16px}.pf .tx{padding:16px}}
+</style>
+<section class="band port" id="portfolio">
+  <div class="wrap">
+    <div class="es-head">
+      <div><span class="tag">PORTFÓLIO</span><h2>Veja como fica na prática.</h2></div>
+      <p class="lead">Três sites de demonstração, feitos com o mesmo cuidado que o seu vai ter. Os negócios são fictícios, para você ver o resultado sem expor nenhum cliente.</p>
+    </div>
+    <ul class="pf">
+      <li><a href="https://demo-brasa-barbershop.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Brasa Barbershop</b><small>Barbearia</small></span><span class="tx"><p>Cortes, barba e sobrancelha, com agendamento direto pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://demo-lustro-polimentos.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Lustro Polimentos</b><small>Estética automotiva</small></span><span class="tx"><p>Polimento, vitrificação e higienização, com fotos dos resultados e orçamento pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://demo-helena-estetica.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Helena Estética</b><small>Clínica de estética</small></span><span class="tx"><p>Tratamentos explicados com clareza e agendamento pelo WhatsApp, para a cliente chegar segura.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -408,6 +445,8 @@ html.js .cta.in .mv::before{animation:trail 1.2s ease-out .35s both}
   });
   tag(".band h2, .cta h2, .svc-head .lead, .tag");
   tag(".svc li", "", true);
+  tag(".pf li", "", true);
+  tag(".port .lead");
   tag(".et", "", true);
   tag(".bt", "wipe", true);
   tag(".steps li", "", true);
