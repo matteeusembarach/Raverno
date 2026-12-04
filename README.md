@@ -1,8 +1,12 @@
-# Raverno Digital Studio
+# Veroni Digital Studio
 
-Site da Raverno Digital Studio, Caxias do Sul. Ideias que movem negócios.
+Site da Veroni Digital Studio, Caxias do Sul. Ideias que movem negócios.
 
 - `index.html`: o site inteiro (HTML, CSS e JavaScript em um arquivo só)
-- `logos/`: logos em SVG (conceitos A e B; o site usa o A)
+- `logos/`: logo em SVG, com texto convertido em contorno
+  - `veroni-horizontal-*`: versão principal (fundo claro, escuro e transparente)
+  - `veroni-vertical-*`: símbolo em cima, nome embaixo
+  - `veroni-simbolo*`: só o V
+  - `veroni-icone-perfil.svg`: quadrado, para foto de perfil do WhatsApp e Instagram
 
-Para publicar: conecte este repositório a um projeto no Vercel. Não precisa de build.
+Publicado no Vercel a partir da branch `main`. Não precisa de build.
