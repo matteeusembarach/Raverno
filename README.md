@@ -1,6 +1,6 @@
 # Veroni Digital Studio
 
-Site da Veroni Digital Studio, Caxias do Sul. Ideias que movem negócios.
+Site da Veroni Digital Studio, Caxias do Sul. Pra fazer seu negócio andar.
 
 - `index.html`: o site inteiro (HTML, CSS e JavaScript em um arquivo só)
 - `logos/`: logo em SVG, com texto convertido em contorno
