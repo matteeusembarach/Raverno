@@ -190,7 +190,7 @@ html.js .strip .wd{opacity:.15;transition:opacity .5s ease;transition-delay:calc
 @media(max-width:1100px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pf a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:100%;border:1px solid #3A302D;border-radius:6px;text-decoration:none;color:#FDF6EC;transition:border-color .3s}
 .pf a:hover,.pf a:focus-visible{border-color:var(--red)}
-.pf .cv{position:relative;overflow:hidden;aspect-ratio:16/10;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:#221A18;border-bottom:1px solid #3A302D}
+.pf .cv{position:relative;overflow:hidden;aspect-ratio:4/5;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:#221A18;border-bottom:1px solid #3A302D}
 .pf .cv::before,.pf .cv::after{content:"";position:absolute;top:0;bottom:-10%;transform-origin:top;transform:skewX(var(--ang)) translateX(var(--sx,0));transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .pf .cv::before{right:30%;width:16%;background:var(--red)}
 .pf .cv::after{right:18%;width:6%;background:#FDF6EC;opacity:.85;transition-delay:.05s}
@@ -198,15 +198,26 @@ html.js .strip .wd{opacity:.15;transition:opacity .5s ease;transition-delay:calc
 .pf li:nth-child(2) .cv::before{right:42%;width:5%;background:#FDF6EC;opacity:.85}.pf li:nth-child(2) .cv::after{right:14%;width:20%;background:var(--red);opacity:1}
 .pf li:nth-child(3) .cv::before{right:40%;width:5%}.pf li:nth-child(3) .cv::after{right:18%;width:14%;background:var(--red);opacity:.55}
 .pf li:nth-child(4) .cv::before{right:18%;width:24%}.pf li:nth-child(4) .cv::after{right:48%;width:3%}
-.pf .chip{position:absolute;top:16px;left:16px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:99px;background:#16100F;border:1px solid #3A302D}
-.pf .cv b{position:relative;z-index:1;font:600 clamp(22px,1.9vw,27px)/1.08 Sora,sans-serif;letter-spacing:-.02em;max-width:9ch}
-.pf .cv small{position:relative;z-index:1;margin-top:8px;font-size:14px;color:#CDBFB4}
+.pf .chip{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:99px;background:#16100F;border:1px solid #3A302D}
+/* celular com o site rolando dentro */
+.pf .ph{position:absolute;z-index:1;left:50%;bottom:0;width:min(56%,176px);aspect-ratio:9/19.6;padding:16px 6px 6px;border-radius:26px;background:#0E0A09;box-shadow:0 24px 44px -14px rgba(0,0,0,.75),0 0 0 1px rgba(253,246,236,.1);transform:translate(-50%,16%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pf .ph::before{content:"";position:absolute;z-index:1;top:6px;left:50%;width:26%;height:4px;border-radius:9px;background:#2A2220;transform:translateX(-50%)}
+.pf .ph img{display:block;width:100%;height:100%;border-radius:4px 4px 20px 20px;object-fit:cover;object-position:50% 0;background:#221A18;animation:pfs var(--t,16s) ease-in-out var(--dl,0s) infinite alternate;animation-play-state:paused}
+.pf.in .ph img{animation-play-state:running}
+.pf a:hover .ph img,.pf a:focus-visible .ph img{animation-play-state:running}
+@keyframes pfs{0%,8%{object-position:50% 0}92%,100%{object-position:50% 100%}}
+.pf a:hover .ph,.pf a:focus-visible .ph{transform:translate(-50%,9%)}
+.pf .nm{font:600 clamp(20px,1.7vw,24px)/1.1 Sora,sans-serif;letter-spacing:-.02em}
+.pf .tx small{display:block;margin-top:-8px;font-size:14px;color:#FF4D63;font-weight:700}
 .pf .tx{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px}
 .pf .tx p{font-size:15px;line-height:1.5;color:#CDBFB4}
 .pf .go{margin-top:auto}
 .pf a:hover .go b,.pf a:focus-visible .go b{transform:translate(4px,-4px)}
-@media(max-width:900px){.pf{grid-template-columns:minmax(0,1fr)}.pf a{flex-direction:row}.pf .cv{flex:0 0 46%;aspect-ratio:auto;min-height:210px;border-bottom:0;border-right:1px solid #3A302D}}
-@media(max-width:600px){.pf a{flex-direction:column}.pf .cv{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid #3A302D}}
+@media(prefers-reduced-motion:reduce){.pf .ph img{animation:none}}
+@media(max-width:1100px){.pf .cv{aspect-ratio:5/4}}
+@media(max-width:900px){.pf{grid-template-columns:minmax(0,1fr)}.pf a{flex-direction:row}.pf .cv{flex:0 0 46%;aspect-ratio:auto;min-height:280px;border-bottom:0;border-right:1px solid #3A302D}}
+@media(min-width:601px) and (max-width:900px){.pf .ph{width:min(40%,140px)}}
+@media(max-width:600px){.pf a{flex-direction:column}.pf .cv{flex:none;aspect-ratio:1/1;min-height:0;border-right:0;border-bottom:1px solid #3A302D}}
 @media(max-width:420px){.pf .cv{padding:16px}.pf .tx{padding:16px}}
 </style>
 <section class="band port" id="portfolio">
@@ -216,10 +227,10 @@ html.js .strip .wd{opacity:.15;transition:opacity .5s ease;transition-delay:calc
       <p class="lead">Quatro sites de demonstração, feitos com o mesmo cuidado que o seu vai ter. Os negócios são fictícios, para você ver o resultado sem expor nenhum cliente.</p>
     </div>
     <ul class="pf">
-      <li><a href="https://demo-brasa-barbershop.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Brasa Barbershop</b><small>Barbearia</small></span><span class="tx"><p>Cortes, barba e sobrancelha, com agendamento direto pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
-      <li><a href="https://demo-lustro-polimentos.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Lustro Polimentos</b><small>Estética automotiva</small></span><span class="tx"><p>Polimento, vitrificação e higienização, com fotos dos resultados e orçamento pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
-      <li><a href="https://demo-helena-estetica.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Helena Estética</b><small>Clínica de estética</small></span><span class="tx"><p>Tratamentos explicados com clareza e agendamento pelo WhatsApp, para a cliente chegar segura.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
-      <li><a href="https://forja-academia-react.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><b>Forja Academia</b><small>Academia</small></span><span class="tx"><p>Planos, horários e estrutura, com matrícula e dúvidas direto pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://demo-brasa-barbershop.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><span class="ph"><img src="portfolio/brasa.webp" width="300" height="650" alt="Prévia do site Brasa Barbershop no celular" loading="lazy" decoding="async" style="--t:18s;--dl:0s"></span></span><span class="tx"><b class="nm">Brasa Barbershop</b><small>Barbearia</small><p>Cortes, barba e sobrancelha, com agendamento direto pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://demo-lustro-polimentos.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><span class="ph"><img src="portfolio/lustro.webp" width="300" height="650" alt="Prévia do site Lustro Polimentos no celular" loading="lazy" decoding="async" style="--t:14s;--dl:-4s"></span></span><span class="tx"><b class="nm">Lustro Polimentos</b><small>Estética automotiva</small><p>Polimento, vitrificação e higienização, com antes e depois e orçamento pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://demo-helena-estetica.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><span class="ph"><img src="portfolio/helena.webp" width="300" height="650" alt="Prévia do site Helena Vasconi Estética no celular" loading="lazy" decoding="async" style="--t:14s;--dl:-9s"></span></span><span class="tx"><b class="nm">Helena Vasconi Estética</b><small>Clínica de estética</small><p>Tratamentos explicados com clareza e agendamento pelo WhatsApp, para a cliente chegar segura.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
+      <li><a href="https://forja-academia-react.vercel.app" target="_blank" rel="noopener"><span class="cv"><span class="chip">Demonstração</span><span class="ph"><img src="portfolio/forja.webp" width="300" height="650" alt="Prévia do site Forja Academia no celular" loading="lazy" decoding="async" style="--t:14s;--dl:-2s"></span></span><span class="tx"><b class="nm">Forja Academia</b><small>Academia</small><p>Planos, horários e estrutura, com matrícula e dúvidas direto pelo WhatsApp.</p><span class="go">Ver o site <b aria-hidden="true">↗</b></span></span></a></li>
     </ul>
   </div>
 </section>
@@ -465,7 +476,7 @@ html.js .cta.in .mv::before{animation:trail 1.2s ease-out .35s both}
     }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   // o corte diagonal começa com área zero, então quem é observado é o grupo
-  document.querySelectorAll("[data-rv], .steps, .es, .bn, .cta, .strip").forEach((el) => io.observe(el.dataset.rv === "wipe" ? el.parentElement : el));
+  document.querySelectorAll("[data-rv], .steps, .es, .bn, .cta, .strip, .pf").forEach((el) => io.observe(el.dataset.rv === "wipe" ? el.parentElement : el));
 
   // quebra a frase da faixa escura em palavras
   const strip = document.querySelector(".strip");
